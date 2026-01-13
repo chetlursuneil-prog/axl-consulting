@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — AXL Consulting</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">AXL Consulting</a>
+      <nav id="site-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Please reach out to discuss your needs. Email: <a id="email" href="mailto:"></a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
+  </footer>
+  <script>
+    fetch('/api/content').then(r=>r.json()).then(data=>{
+      document.getElementById('email').textContent = data.contactEmail;
+      document.getElementById('email').href = 'mailto:'+data.contactEmail;
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }).catch(()=>{ document.getElementById('email').textContent='hello@axl-consulting.example' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AXL Consulting</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">AXL Consulting</a>
+      <nav id="site-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 id="site-title">AXL Consulting</h1>
+        <p id="site-tagline">Loading...</p>
+        <a class="cta" href="/contact.html">Get in touch</a>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <section class="about-preview">
+      <div class="container">
+        <h2>About AXL Consulting</h2>
+        <p id="about-text">Loading...</p>
+        <a href="/about.html">Learn more</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="copyright">&copy; 2026 AXL Consulting</p>
+    </div>
+  </footer>
+
+  <script>
+    fetch('/api/content').then(r=>r.json()).then(data=>{
+      document.getElementById('site-title').textContent = data.title;
+      document.getElementById('site-tagline').textContent = data.tagline;
+      document.getElementById('about-text').textContent = data.about;
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = '';
+      (data.services||[]).forEach(s=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `<h3>${s.title}</h3><p>${s.desc}</p>`;
+        grid.appendChild(card);
+      });
+      document.getElementById('copyright').innerHTML = `&copy; ${new Date().getFullYear()} ${data.title}`;
+    }).catch(()=>{
+      document.getElementById('site-tagline').textContent='Unable to load content.';
+    });
+  </script>
+</body>
+</html>

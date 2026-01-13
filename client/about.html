@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — AXL Consulting</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">AXL Consulting</a>
+      <nav id="site-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <h1>About Us</h1>
+      <p id="about-text">Loading...</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
+  </footer>
+  <script>
+    fetch('/api/content').then(r=>r.json()).then(data=>{
+      document.getElementById('about-text').textContent = data.about;
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }).catch(()=>{ document.getElementById('about-text').textContent='Unable to load.' });
+  </script>
+</body>
+</html>

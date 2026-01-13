@@ -1,0 +1,11 @@
+{
+  "title": "AXL Consulting",
+  "tagline": "Strategic business & technology consulting that delivers measurable results.",
+  "services": [
+    { "title": "Strategy", "desc": "Business strategy, market analysis, and roadmaps." },
+    { "title": "Technology", "desc": "Architecture, implementation, and cloud migration." },
+    { "title": "Operations", "desc": "Process optimization and change management." }
+  ],
+  "about": "AXL Consulting is a boutique consultancy focused on strategy, technology, and operations. We help clients solve complex problems and scale solutions.",
+  "contactEmail": "hello@axl-consulting.example"
+}
