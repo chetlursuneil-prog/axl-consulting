@@ -38,9 +38,9 @@ body{
 
 .services{padding:2.5rem 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-.card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.03)}
-.card h3{margin:0 0 .5rem}
-.card p{margin:0;color:var(--muted)}
+.card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.03);color:var(--text-dark)}
+.card h3{margin:0 0 .5rem;color:var(--text-dark)}
+.card p{margin:0;color:var(--muted);color:var(--text-dark)}
 
 .about-preview{padding:2.5rem 0}
 
