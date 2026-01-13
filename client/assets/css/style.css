@@ -1,0 +1,64 @@
+:root{
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #0b6efd;
+  --accent-700: #0753c9;
+  --max-w: 1100px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter,Segoe UI,Roboto,system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:1.25rem}
+
+.site-header{
+  background:transparent;
+  position:sticky;top:0;z-index:40;
+  backdrop-filter: blur(6px);
+}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1.125rem;letter-spacing:0.2px}
+.nav{display:flex;gap:1rem;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;padding:.5rem .6rem;border-radius:6px}
+.nav a:hover{color:var(--text);background:rgba(11,110,253,0.06)}
+.cta{background:linear-gradient(180deg,var(--accent),var(--accent-700));color:#fff;padding:.55rem .9rem;border-radius:8px;text-decoration:none;font-weight:600}
+
+.hero{padding:5rem 0;background:linear-gradient(180deg,rgba(11,110,253,0.06),transparent);text-align:left}
+.hero .lead{max-width:720px}
+.hero h1{font-size:2.25rem;margin:0 0 .5rem;line-height:1.05}
+.hero p{margin:0 0 1.25rem;color:var(--muted);font-size:1.05rem}
+
+.services{padding:2.5rem 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.card{background:var(--card);padding:1.25rem;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.03)}
+.card h3{margin:0 0 .5rem}
+.card p{margin:0;color:var(--muted)}
+
+.about-preview{padding:2.5rem 0}
+
+.site-footer{padding:2rem 0;text-align:center;color:var(--muted);border-top:1px solid rgba(15,23,42,0.04);background:transparent}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .container{padding:.75rem}
+  .hero{padding:3rem 0;text-align:center}
+  .hero h1{font-size:1.6rem}
+  .grid{grid-template-columns:1fr}
+  .site-header .container{gap:.5rem}
+  .nav{display:none}
+}
+
+/* Admin tweaks */
+body.admin { background: #fff }
+.admin .container{max-width:900px}
