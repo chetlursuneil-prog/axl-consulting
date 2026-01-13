@@ -5,4 +5,53 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Services — AXL Consulting</title>
   <link rel="stylesheet" href="/assets/css/style.css">
-</content>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">AXL Consulting</a>
+      <nav class="nav" id="site-nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/services.html">Services</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Our Services</h1>
+      <div class="grid" id="services-grid">
+        <p>Loading services…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
+  </footer>
+
+  <script>
+    function renderServices(services){
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = '';
+      if (!services || services.length === 0){
+        grid.innerHTML = '<p>No services available.</p>';
+        return;
+      }
+      services.forEach(s=>{
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<h3>${s.title}</h3><p>${s.desc}</p>`;
+        grid.appendChild(card);
+      });
+    }
+
+    fetch('/api/content').then(r=>r.json()).then(data=>{
+      renderServices(data.services||[]);
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }).catch(()=>{ document.getElementById('services-grid').innerHTML = '<p>Unable to load services.</p>' });
+  </script>
+</body>
+</html>
