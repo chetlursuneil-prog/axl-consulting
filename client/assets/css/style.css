@@ -1,7 +1,9 @@
 :root{
   --bg: linear-gradient(180deg,#021428,#031b3b);
   --card: #ffffff;
-  --text: #ffffff;
+  --text-light: #ffffff;
+  --text-dark: #000000;
+  --text: var(--text-light);
   --muted: rgba(255,255,255,0.85);
   --accent: #0b6efd;
   --accent-700: #0753c9;
