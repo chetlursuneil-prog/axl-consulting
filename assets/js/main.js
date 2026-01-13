@@ -1,0 +1,1 @@
+document.getElementById('nav-toggle')?.addEventListener('click',function(){const nav=document.getElementById('site-nav');if(!nav) return;nav.style.display=nav.style.display==='block'?'none':'block'});
