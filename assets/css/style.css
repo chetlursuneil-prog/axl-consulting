@@ -3,7 +3,8 @@
 	--card: #ffffff;
 	--text-light: #ffffff;
 	--text-dark: #000000;
-	--muted: rgba(255,255,255,0.8);
+	--text: var(--text-light);
+	--muted: rgba(255,255,255,0.85);
 	--accent: #0b6efd;
 	--accent-700: #0753c9;
 	--max-w: 1100px;
@@ -14,7 +15,7 @@ body{
 	margin:0;
 	font-family: Inter,Segoe UI,Roboto,system-ui,-apple-system,Arial,sans-serif;
 	background:var(--bg);
-	color:var(--text-light);
+	color:var(--text);
 	-webkit-font-smoothing:antialiased;
 	-moz-osx-font-smoothing:grayscale;
 }
@@ -28,13 +29,13 @@ body{
 .site-header .container{display:flex;align-items:center;justify-content:space-between}
 .brand{font-weight:700;color:var(--text-dark);text-decoration:none;font-size:1.125rem;letter-spacing:0.2px}
 .nav{display:flex;gap:1rem;align-items:center}
-.nav a{color:var(--text-light);text-decoration:none;padding:.5rem .6rem;border-radius:6px}
-.nav a:hover{color:var(--text-dark);background:rgba(255,255,255,0.12)}
+.nav a{color:var(--text);text-decoration:none;padding:.5rem .6rem;border-radius:6px}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,0.08)}
 .cta{background:linear-gradient(180deg,var(--accent),var(--accent-700));color:#fff;padding:.55rem .9rem;border-radius:8px;text-decoration:none;font-weight:600}
 
 .hero{padding:5rem 0;text-align:left}
 .hero .lead{max-width:720px}
-.hero h1{font-size:2.25rem;margin:0 0 .5rem;line-height:1.05;color:var(--text-dark)}
+.hero h1{font-size:2.25rem;margin:0 0 .5rem;line-height:1.05;color:var(--text)}
 .hero p{margin:0 0 1.25rem;color:var(--muted);font-size:1.05rem}
 
 .services{padding:2.5rem 0}
@@ -61,5 +62,5 @@ body{
 }
 
 /* Admin tweaks */
-body.admin { background: linear-gradient(180deg,#f8fafc,#eef2ff); color: var(--text-dark) }
+body.admin { background: linear-gradient(180deg,#f8fafc,#eef2ff); --text: var(--text-dark); color: var(--text); }
 .admin .container{max-width:900px}
