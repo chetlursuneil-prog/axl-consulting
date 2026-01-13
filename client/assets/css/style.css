@@ -1,8 +1,8 @@
 :root{
-  --bg: #f7f8fb;
+  --bg: linear-gradient(180deg,#021428,#031b3b);
   --card: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.85);
   --accent: #0b6efd;
   --accent-700: #0753c9;
   --max-w: 1100px;
@@ -31,7 +31,7 @@ body{
 .nav a:hover{color:var(--text);background:rgba(11,110,253,0.06)}
 .cta{background:linear-gradient(180deg,var(--accent),var(--accent-700));color:#fff;padding:.55rem .9rem;border-radius:8px;text-decoration:none;font-weight:600}
 
-.hero{padding:5rem 0;background:linear-gradient(180deg,rgba(11,110,253,0.06),transparent);text-align:left}
+.hero{padding:5rem 0;text-align:left}
 .hero .lead{max-width:720px}
 .hero h1{font-size:2.25rem;margin:0 0 .5rem;line-height:1.05}
 .hero p{margin:0 0 1.25rem;color:var(--muted);font-size:1.05rem}
@@ -60,5 +60,5 @@ body{
 }
 
 /* Admin tweaks */
-body.admin { background: #fff }
+.body.admin { background: #fff }
 .admin .container{max-width:900px}
