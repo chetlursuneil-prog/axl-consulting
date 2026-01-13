@@ -35,3 +35,19 @@ Versioning:
 If you want, I can:
 - Push this repository to GitHub and create a remote for you.
 - Add a simple CI/CD config to deploy to Render/Heroku automatically on push.
+
+Production checklist / next steps
+
+- Install production dependencies locally: `npm install` (or `npm ci` in CI).
+- Set environment variables (at minimum set `ADMIN_TOKEN` to a strong secret). See `.env.example`.
+- Test locally: `npm start` and verify `http://localhost:8000` and `http://localhost:8000/admin`.
+- Container: build with `docker build -t axl-consulting .` and run with `docker run -p 8000:8000 --env ADMIN_TOKEN=yourtoken axl-consulting`.
+- Deploy: push to GitHub and connect to Render/Heroku. Use `npm start` as the start command and set `ADMIN_TOKEN` in the host's environment.
+- Security: rotate `ADMIN_TOKEN`, enable HTTPS (handled by host), and set a stronger production-ready admin token.
+
+Files added for production:
+- `.env.example` — environment variable example
+- `Dockerfile` — container image
+- `Procfile` — Heroku/Render compatible process declaration
+
+If you want I can push this repo to GitHub and create a Render/Heroku deployment pipeline for you.
