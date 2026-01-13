@@ -27,7 +27,7 @@ body{
 	backdrop-filter: blur(6px);
 }
 .site-header .container{display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:700;color:var(--text-dark);text-decoration:none;font-size:1.125rem;letter-spacing:0.2px}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:1.125rem;letter-spacing:0.2px}
 .nav{display:flex;gap:1rem;align-items:center}
 .nav a{color:var(--text);text-decoration:none;padding:.5rem .6rem;border-radius:6px}
 .nav a:hover{color:var(--text);background:rgba(255,255,255,0.08)}

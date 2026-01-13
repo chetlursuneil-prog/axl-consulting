@@ -62,5 +62,5 @@ body{
 }
 
 /* Admin tweaks */
-.body.admin { background: #fff }
+body.admin { background: #fff }
 .admin .container{max-width:900px}
