@@ -27,12 +27,6 @@
   <footer class="site-footer">
     <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
   </footer>
-  <script>
-    fetch('/api/content').then(r=>r.json()).then(data=>{
-      document.getElementById('email').textContent = data.contactEmail;
-      document.getElementById('email').href = 'mailto:'+data.contactEmail;
-      document.getElementById('year').textContent = new Date().getFullYear();
-    }).catch(()=>{ document.getElementById('email').textContent='hello@axl-consulting.example' });
-  </script>
+  <script src="/assets/js/content.js"></script>
 </body>
 </html>

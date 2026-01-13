@@ -32,26 +32,6 @@
     <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
   </footer>
 
-  <script>
-    function renderServices(services){
-      const grid = document.getElementById('services-grid');
-      grid.innerHTML = '';
-      if (!services || services.length === 0){
-        grid.innerHTML = '<p>No services available.</p>';
-        return;
-      }
-      services.forEach(s=>{
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `<h3>${s.title}</h3><p>${s.desc}</p>`;
-        grid.appendChild(card);
-      });
-    }
-
-    fetch('/api/content').then(r=>r.json()).then(data=>{
-      renderServices(data.services||[]);
-      document.getElementById('year').textContent = new Date().getFullYear();
-    }).catch(()=>{ document.getElementById('services-grid').innerHTML = '<p>Unable to load services.</p>' });
-  </script>
+  <script src="/assets/js/content.js"></script>
 </body>
 </html>

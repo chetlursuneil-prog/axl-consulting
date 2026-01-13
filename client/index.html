@@ -50,22 +50,6 @@
     </div>
   </footer>
 
-  <script>
-    fetch('/api/content').then(r=>r.json()).then(data=>{
-      document.getElementById('site-title').textContent = data.title;
-      document.getElementById('site-tagline').textContent = data.tagline;
-      document.getElementById('about-text').textContent = data.about;
-      const grid = document.getElementById('services-grid');
-      grid.innerHTML = '';
-      (data.services||[]).forEach(s=>{
-        const card = document.createElement('div'); card.className='card';
-        card.innerHTML = `<h3>${s.title}</h3><p>${s.desc}</p>`;
-        grid.appendChild(card);
-      });
-      document.getElementById('copyright').innerHTML = `&copy; ${new Date().getFullYear()} ${data.title}`;
-    }).catch(()=>{
-      document.getElementById('site-tagline').textContent='Unable to load content.';
-    });
-  </script>
+  <script src="/assets/js/content.js"></script>
 </body>
 </html>

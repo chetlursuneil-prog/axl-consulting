@@ -27,11 +27,6 @@
   <footer class="site-footer">
     <div class="container"><p>&copy; <span id="year"></span> AXL Consulting</p></div>
   </footer>
-  <script>
-    fetch('/api/content').then(r=>r.json()).then(data=>{
-      document.getElementById('about-text').textContent = data.about;
-      document.getElementById('year').textContent = new Date().getFullYear();
-    }).catch(()=>{ document.getElementById('about-text').textContent='Unable to load.' });
-  </script>
+  <script src="/assets/js/content.js"></script>
 </body>
 </html>
